@@ -2,19 +2,19 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Список владельцев</title>
+    <title>Список пользователей</title>
 </head>
 <body>
-    <h1>Владельцы автомобилей</h1>
-    <p><a href="{% url 'owner_create' %}">Добавить владельца</a></p>
+    <h1>Пользователи (владельцы автомобилей)</h1>
+    <p><a href="{% url 'owner_create' %}">Создать пользователя</a></p>
     <ul>
         {% for owner in owners %}
             <li>
-                <a href="{% url 'owner_detail' owner.id %}">{{ owner.last_name }} {{ owner.first_name }}</a>
-                ({{ owner.birth_date }})
+                <a href="{% url 'owner_detail' owner.id %}">{{ owner.username }} ({{ owner.last_name }} {{ owner.first_name }})</a>
+                — Паспорт: {{ owner.passport_number }} | Адрес: {{ owner.home_address }} | Национальность: {{ owner.nationality }}
             </li>
         {% empty %}
-            <li>Владельцев пока нет.</li>
+            <li>Пользователей пока нет.</li>
         {% endfor %}
     </ul>
 </body>

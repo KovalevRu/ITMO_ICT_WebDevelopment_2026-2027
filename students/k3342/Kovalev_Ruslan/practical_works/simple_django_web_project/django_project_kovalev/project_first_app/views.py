@@ -1,17 +1,20 @@
+from django.contrib.auth import get_user_model
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
-from .models import CarOwner, Car
+from .models import Car
 from .forms import CarOwnerForm, CarForm
+
+User = get_user_model()
 
 
 def owner_detail(request, owner_id):
-    owner = get_object_or_404(CarOwner, pk=owner_id)
+    owner = get_object_or_404(User, pk=owner_id)
     return render(request, 'owner.html', {'owner': owner})
 
 
 def owner_list(request):
-    owners = CarOwner.objects.all()
+    owners = User.objects.all()
     return render(request, 'owner_list.html', {'owners': owners})
 
 

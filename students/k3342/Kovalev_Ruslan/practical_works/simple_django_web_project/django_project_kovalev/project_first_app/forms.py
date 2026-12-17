@@ -1,11 +1,20 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
 from .models import CarOwner, Car
 
 
-class CarOwnerForm(forms.ModelForm):
+class CarOwnerForm(UserCreationForm):
     class Meta:
         model = CarOwner
-        fields = ['last_name', 'first_name', 'birth_date']
+        fields = [
+            'username',
+            'first_name',
+            'last_name',
+            'birth_date',
+            'passport_number',
+            'home_address',
+            'nationality',
+        ]
 
 
 class CarForm(forms.ModelForm):

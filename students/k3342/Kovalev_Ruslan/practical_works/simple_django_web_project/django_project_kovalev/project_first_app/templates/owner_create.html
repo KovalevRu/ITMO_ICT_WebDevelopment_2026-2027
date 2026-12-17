@@ -2,15 +2,15 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Добавить владельца</title>
+    <title>Создать пользователя</title>
 </head>
 <body>
-    <h1>Добавить владельца</h1>
+    <h1>Создание пользователя</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Сохранить</button>
+        <button type="submit">Создать</button>
     </form>
-    <a href="{% url 'owner_list' %}">Назад к списку</a>
+    <p><a href="{% url 'owner_list' %}">Назад к списку</a></p>
 </body>
 </html>
